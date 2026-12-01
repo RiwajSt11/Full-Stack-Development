@@ -1,3 +1,35 @@
+<?php
+  require_once 'functions.php';
+  require_once 'functions.php';
+
+  $featuredCourses = [
+    [
+      "title" => "Maths",
+      "description" => "Learn algebra and shapes step by step.",
+      "image" => "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "alt" => "Maths book with numbers and shapes",
+      "category" => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title" => "Science",
+      "description" => "Learn physics, chemistry and biology.",
+      "image" => "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800",
+      "alt" => "Science lab with flasks",
+      "category" => ["Level" => "Intermediate", "Length" => "8 weeks"]
+    ],
+    [
+      "title" => "English",
+      "description" => "Improve your grammar, reading and essay writing.",
+      "image" => "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800",
+      "alt" => "An open book on a table",
+      "category" => ["Level" => "Beginner", "Length" => "5 weeks"]
+    ]
+  ];
+
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,10 +38,8 @@
     <title>Padhai</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  
-  <body>
 
-    <? require_once 'data.php'?>
+  <body>
     <header>
       <div class="header-text">
         <h1 class="logo">Padhai</h1>
@@ -50,20 +80,42 @@
           <h2>Courses</h2>
 
           <div class="courses">
-            <? foreach ($courses as $course) :?>
+            <?php foreach ($featuredCourses as $course): ?>
             <article>
-              <img
-                src='<?=$course["img"]?>'
-                alt='<?=$course["altText"]?>'
-              />
-              <h3><?=$course["title"]?></h3>
-              <p><?=$course["description"]?></p>
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" />
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <p><span><?= $course["category"]["Level"] ?> · <?= $course["category"]["Length"] ?></span></p>
               <a href="#notes">See notes</a>
             </article>
-            <?endforeach;?>
-
-           
+            <?php endforeach; ?>
           </div>
+        </section>
+
+        <section id="beginner">
+          <h2>Beginner Courses</h2>
+
+          <div class="courses">
+            <?php foreach ($beginnerCourses as $course): ?>
+            <article>
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" />
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+              <p><span><?= $course["category"]["Level"] ?> · <?= $course["category"]["Length"] ?></span></p>
+              <a href="#notes">See notes</a>
+            </article>
+            <?php endforeach; ?>
+          </div>
+        </section>
+
+        <section id="glance">
+          <h2>Course at a glance</h2>
+          <ul>
+            <?php foreach ($courseSummaries as $summary): ?>
+            <li><?= $summary ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
         </section>
 
         <section id="notes">
@@ -163,6 +215,5 @@
       </div>
       <p class="copy">&copy; 2026 Padhai. <a href="#home">Go to top</a></p>
     </footer>
-  ?>
   </body>
 </html>
