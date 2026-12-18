@@ -101,8 +101,6 @@ function renderCourses(array $courses): void
           <li><a href="#notes">Notes</a></li>
           <li><a href="#media">Video and Audio</a></li>
           <li><a href="#contact">Contact</a></li>          
-          <li><a href="logout.php">Logout</a></li>
-
         </ul>
       </nav>
     </header>
