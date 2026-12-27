@@ -128,6 +128,13 @@ nav a:hover {
   text-decoration: none;
 }
 
+.nav-user {
+  display: block;
+  color: #f3f9ef;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
 .welcome {
   display: flex;
   flex-direction: column;
